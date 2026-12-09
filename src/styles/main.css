@@ -77,6 +77,12 @@
   input[type='date'] {
     color-scheme: dark;
   }
+
+  /* Evita doble icono de mostrar contraseña en Microsoft Edge */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
 }
 
 @layer utilities {

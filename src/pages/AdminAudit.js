@@ -85,6 +85,55 @@ function renderMermaCell(mermaPct, flag) {
   `;
 }
 
+function parseAnomalyDetail(rawDetail) {
+  const text = String(rawDetail || '').trim();
+  if (!text) return { fact: '', hypothesis: '' };
+
+  const hypoMatch = text.match(/Hip[oó]tesis(?:\s+operativa)?\s*:\s*/i);
+  let factPart = text;
+  let hypoPart = '';
+
+  if (hypoMatch && hypoMatch.index !== undefined) {
+    factPart = text.slice(0, hypoMatch.index).trim();
+    hypoPart = text.slice(hypoMatch.index + hypoMatch[0].length).trim();
+  }
+
+  factPart = factPart.replace(/^Hecho(?:\s+verificado)?(?:\s*\(Python\))?\s*:\s*/i, '').trim();
+  return { fact: factPart, hypothesis: hypoPart };
+}
+
+function renderAnomalyCard(anomaly) {
+  const flag = String(anomaly?.code || 'ANOMALIA').trim().toUpperCase();
+  const title = anomaly?.title || anomaly?.item_name || flag;
+  const { fact, hypothesis } = parseAnomalyDetail(anomaly?.detail);
+  const action = String(anomaly?.recommended_action || '').trim();
+  const borderAccent = flag === 'SIN_RECETA' ? 'border-l-primary' : 'border-l-error';
+
+  return `
+    <li class="bg-surface border border-outline-variant border-l-4 ${borderAccent} rounded-md p-3 flex flex-col gap-1.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-block px-2 py-0.5 rounded-sm ${getFlagBadgeClass(flag)} font-label text-label-sm shrink-0">${escapeHtml(flag)}</span>
+        <strong class="font-title text-sm font-semibold text-on-surface">${escapeHtml(title)}</strong>
+      </div>
+      ${
+        fact
+          ? `<p class="font-body text-xs sm:text-sm text-on-surface leading-relaxed"><span class="font-label text-label-sm text-on-surface-variant">Hecho (Python):</span> ${escapeHtml(fact)}</p>`
+          : ''
+      }
+      ${
+        hypothesis
+          ? `<p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed"><span class="font-label text-label-sm text-on-surface-variant">Hipótesis:</span> ${escapeHtml(hypothesis)}</p>`
+          : ''
+      }
+      ${
+        action
+          ? `<p class="font-body text-xs sm:text-sm text-primary leading-relaxed"><span class="font-label text-label-sm text-primary">Acción:</span> ${escapeHtml(action)}</p>`
+          : ''
+      }
+    </li>
+  `;
+}
+
 export function mountAdminAuditPage(root, { supabase, profile, branches, onSignOut, renderAdminSwitch }) {
   const state = {
     selectedDate: getBoliviaDateISO(),
@@ -335,15 +384,18 @@ export function mountAdminAuditPage(root, { supabase, profile, branches, onSignO
         ? 'bg-error text-on-error'
         : 'bg-surface-container-high border border-outline-variant text-on-surface-variant';
 
-    const bulletsHtml = audit
-      ? [
-          `<li class="flex items-start gap-2.5 font-body text-body-md text-on-surface"><span class="text-primary shrink-0 mt-1">${icons.chevronRight('w-4 h-4')}</span><span>${escapeHtml(audit.ai_summary)}</span></li>`,
-          ...anomalies.map(
-            (a) =>
-              `<li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-variant"><span class="text-error shrink-0 mt-1">${icons.chevronRight('w-4 h-4')}</span><span><strong class="text-on-surface">${escapeHtml(a.title || a.item_name || a.code)}:</strong> ${escapeHtml(a.detail)} ${a.recommended_action ? `(${escapeHtml(a.recommended_action)})` : ''}</span></li>`
-          ),
-        ].join('')
-      : `<li class="font-body text-body-md text-on-surface-variant">Este turno aún no cuenta con auditoría IA ejecutada en ai_audits.</li>`;
+    const summaryBodyHtml = audit
+      ? `
+        <p class="font-body text-body-md text-on-surface leading-relaxed pt-1">
+          ${escapeHtml(audit.ai_summary)}
+        </p>
+        ${
+          anomalies.length > 0
+            ? `<ul class="flex flex-col gap-2.5 pt-1">${anomalies.map(renderAnomalyCard).join('')}</ul>`
+            : ''
+        }
+      `
+      : `<p class="font-body text-body-md text-on-surface-variant pt-1">Este turno aún no cuenta con auditoría IA ejecutada en ai_audits.</p>`;
 
     const tableRows = audit
       ? itemsAudit
@@ -392,7 +444,7 @@ export function mountAdminAuditPage(root, { supabase, profile, branches, onSignO
             <span class="font-headline text-title-md text-on-surface inline-flex items-center gap-2">
               <span>Sucursal ${escapeHtml(branch?.code || '')}</span>
               <span class="text-on-surface-variant" aria-hidden="true">·</span>
-              <span class="font-pixel tracking-wider text-xs sm:text-sm text-primary">${escapeHtml(formatBoliviaDisplayDate(shift.shift_date))}</span>
+              <span class="font-semibold tabular-nums text-primary text-sm">${escapeHtml(formatBoliviaDisplayDate(shift.shift_date))}</span>
             </span>
             <span class="font-label text-label-sm text-on-surface-variant tabular-nums">
               Estado turno: ${escapeHtml(formatShiftStateLabel(shift.status))} · ${itemsAudit.length || state.balanceFallback.length} ítems
@@ -435,9 +487,7 @@ export function mountAdminAuditPage(root, { supabase, profile, branches, onSignO
               ${escapeHtml(audit ? `${audit.model_used} · ${audit.prompt_version}` : 'Motor Python + Gemini 3.6 Flash')}
             </span>
           </header>
-          <ul class="flex flex-col gap-2 pt-1">
-            ${bulletsHtml}
-          </ul>
+          ${summaryBodyHtml}
           ${renderWebhookLogs(audit)}
         </article>
 

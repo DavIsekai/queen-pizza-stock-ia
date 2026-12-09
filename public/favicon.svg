@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1B1D22" stroke="#2B2E36" stroke-width="2" />
-  <g stroke="#D4A017" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Corona geometrica de 3 puntas -->
-    <path d="M14 27L20 15L32 22L44 15L50 27L46 37H18L14 27Z" />
-    <!-- Porcion estilizada integrada -->
-    <path d="M32 27L41 49C35.2 51.2 28.8 51.2 23 49L32 27Z" />
-  </g>
-  <circle cx="32" cy="39" r="2" fill="#D4A017" />
-  <circle cx="29" cy="44" r="1.7" fill="#D4A017" />
-  <circle cx="35" cy="44" r="1.7" fill="#D4A017" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#121316" stroke="#2B2E36" stroke-width="2"/>
+  <path d="M17.5 42.5 Q14.5 33.5 8 25 Q14.5 27.5 18.5 32.5 Q20.5 28 22 22.5 Q24.5 28.5 28 31.5 Q30.2 26 30.2 22.5 C29 21.5 29.5 19.5 30.8 19 Q31.4 16 32 13 Q32.6 16 33.2 19 C34.5 19.5 35 21.5 33.8 22.5 Q33.8 26 36 31.5 Q39.5 28.5 42 22.5 Q43.5 28 45.5 32.5 Q49.5 27.5 56 25 Q49.5 33.5 46.5 42.5 Z" fill="#E5B318"/>
+  <circle cx="22" cy="21" r="2.7" fill="#E5B318"/>
+  <circle cx="42" cy="21" r="2.7" fill="#E5B318"/>
+  <rect x="17" y="45.5" width="30" height="5" rx="2.5" fill="#E5B318"/>
 </svg>

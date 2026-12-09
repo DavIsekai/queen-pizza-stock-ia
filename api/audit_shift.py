@@ -96,7 +96,7 @@ def execute_audit_shift(
         shift_context=shift_context,
         python_metrics=python_metrics,
         dispatches=bundle["dispatches"],
-        replenishment_requests=bundle["replenishment_requests"],
+        replenishment_requests=[],
     )
 
     inserted = rest_client.insert(
