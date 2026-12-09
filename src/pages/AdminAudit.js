@@ -98,7 +98,10 @@ function parseAnomalyDetail(rawDetail) {
     hypoPart = text.slice(hypoMatch.index + hypoMatch[0].length).trim();
   }
 
-  factPart = factPart.replace(/^Hecho(?:\s+verificado)?(?:\s*\(Python\))?\s*:\s*/i, '').trim();
+  factPart = factPart
+    .replace(/^Hecho\s*(verificado\s*)?(por\s*Python|\(Python\))\s*:\s*/i, '')
+    .trim();
+  hypoPart = hypoPart.replace(/^Hip[oó]tesis\s*(operativa)?\s*:\s*/i, '').trim();
   return { fact: factPart, hypothesis: hypoPart };
 }
 
@@ -106,7 +109,16 @@ function renderAnomalyCard(anomaly) {
   const flag = String(anomaly?.code || 'ANOMALIA').trim().toUpperCase();
   const title = anomaly?.title || anomaly?.item_name || flag;
   const { fact, hypothesis } = parseAnomalyDetail(anomaly?.detail);
-  const action = String(anomaly?.recommended_action || '').trim();
+  const cleanFact = fact
+    .replace(/^Hecho\s*(verificado\s*)?(por\s*Python|\(Python\))\s*:\s*/i, '')
+    .trim();
+  const cleanHypothesis = hypothesis
+    .replace(/^Hip[oó]tesis\s*(operativa)?\s*:\s*/i, '')
+    .trim();
+  const action = String(anomaly?.recommended_action || '')
+    .trim()
+    .replace(/^Acci[oó]n\s*(recomendada)?\s*:\s*/i, '')
+    .trim();
   const borderAccent = flag === 'SIN_RECETA' ? 'border-l-primary' : 'border-l-error';
 
   return `
@@ -116,13 +128,13 @@ function renderAnomalyCard(anomaly) {
         <strong class="font-title text-sm font-semibold text-on-surface">${escapeHtml(title)}</strong>
       </div>
       ${
-        fact
-          ? `<p class="font-body text-xs sm:text-sm text-on-surface leading-relaxed"><span class="font-label text-label-sm text-on-surface-variant">Hecho (Python):</span> ${escapeHtml(fact)}</p>`
+        cleanFact
+          ? `<p class="font-body text-xs sm:text-sm text-on-surface leading-relaxed"><span class="font-label text-label-sm text-on-surface-variant">Hecho (Python):</span> ${escapeHtml(cleanFact)}</p>`
           : ''
       }
       ${
-        hypothesis
-          ? `<p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed"><span class="font-label text-label-sm text-on-surface-variant">Hipótesis:</span> ${escapeHtml(hypothesis)}</p>`
+        cleanHypothesis
+          ? `<p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed"><span class="font-label text-label-sm text-on-surface-variant">Hipótesis:</span> ${escapeHtml(cleanHypothesis)}</p>`
           : ''
       }
       ${
