@@ -1,0 +1,28 @@
+fecha,branch_code,branch_name,plana,item_code,item_name,base_unit,qty_neto,bandera_calidad,regla_limpieza,valor_bruto_origen,observacion_limpia
+2026-12-06,SKY,QUEEN SKY,2,MASA_G,Masa grande,unidad,18.5,OK,fraccion_normalizada,18 1/2,medias masas en camara
+2026-12-06,SKY,QUEEN SKY,2,QUESO_MUZZA,Queso Mozzarella,g,16128.0,OK,paquetes_mas_suelto,3+768,3 tuppers cerrados + 768g suelto
+2026-12-06,SKY,QUEEN SKY,2,SALSA_TOM,Salsa de tomate,g,2400.0,OK,texto_a_numero,2400 g,1 bolsa cerrada
+2026-12-06,SKY,QUEEN SKY,1,JAMON,Jamon,g,1350.0,OK,paquetes_mas_suelto,1+350,1 sachet + 350g tupper
+2026-12-06,SKY,QUEEN SKY,1,SALAME,Salame,g,1000.0,OK,desagregado_compuesto+texto_a_numero,1000-500,pesado en dos bolsas
+2026-12-06,SKY,QUEEN SKY,1,PEPPERONI,Pepperoni,g,500.0,OK,desagregado_compuesto+texto_a_numero,1000-500,pesado en dos bolsas
+2026-12-06,SKY,QUEEN SKY,1,TOCINO,Tocino,g,1454.0,OK,desagregado_compuesto+texto_a_numero,1454-1093,cierre noche
+2026-12-06,SKY,QUEEN SKY,1,CALABRESA,Calabresa,g,1093.0,OK,desagregado_compuesto+texto_a_numero,1454-1093,cierre noche
+2026-12-06,SKY,QUEEN SKY,1,SALCHICHA,Salchicha,g,920.0,OK,desagregado_compuesto+texto_a_numero,920-640,en tupper
+2026-12-06,SKY,QUEEN SKY,1,CH_PARRILLERO,Chorizo parrillero,g,640.0,OK,desagregado_compuesto+texto_a_numero,920-640,en tupper
+2026-12-06,SKY,QUEEN SKY,1,CHAMPINON,Champinon,g,850.0,OK,latas_parentesis,850(5),5 latas enteras de 170g
+2026-12-06,SKY,QUEEN SKY,1,CHEDDAR,Queso Cheddar,porcion,4.5,OK,desagregado_compuesto+fraccion_normalizada,4 1/2 - 6 1/2 - 7 1/2,porciones en camara
+2026-12-06,SKY,QUEEN SKY,1,CREMA,Queso Crema,porcion,6.5,OK,desagregado_compuesto+fraccion_normalizada,4 1/2 - 6 1/2 - 7 1/2,porciones en camara
+2026-12-06,SKY,QUEEN SKY,1,AZUL,Queso Azul,porcion,7.5,OK,desagregado_compuesto+fraccion_normalizada,4 1/2 - 6 1/2 - 7 1/2,porciones en camara
+2026-12-06,SKY,QUEEN SKY,1,POLLO,Pollo desmenuzado,porcion,3.5,OK,desagregado_compuesto+fraccion_normalizada,3 1/2 - 5 1/2,porciones listas
+2026-12-06,SKY,QUEEN SKY,1,CARNE_MOL,Carne molida,porcion,5.5,OK,desagregado_compuesto+fraccion_normalizada,3 1/2 - 5 1/2,porciones listas
+2026-12-06,LINCOLN,QUEEN LINCOLN,2,QUESO_MUZZA,Queso Mozzarella,g,5428.0,OK,paquetes_mas_suelto,1+308,1 tupper + 308g suelto
+2026-12-06,LINCOLN,QUEEN LINCOLN,2,MASA_G,Masa grande,unidad,22.0,OK,texto_a_numero,22,unidades completas
+2026-12-06,LINCOLN,QUEEN LINCOLN,1,SALAME,Salame,g,840.0,OK,desagregado_compuesto+texto_a_numero,840-410,
+2026-12-06,LINCOLN,QUEEN LINCOLN,1,PEPPERONI,Pepperoni,g,410.0,OK,desagregado_compuesto+texto_a_numero,840-410,
+2026-12-06,LINCOLN,QUEEN LINCOLN,1,CHAMPINON,Champinon,g,510.0,OK,latas_parentesis,510(3),3 latas enteras
+2026-12-06,LINCOLN,QUEEN LINCOLN,1,CHAMPINON,Champinon,g,-230.0,PESO_NEGATIVO,error_tara_conservado,120 bruto / 350 tara,pesaje suelto sin descontar bien tupper
+2026-12-06,PANA,QUEEN PANA,3,COCA_2L,Coca-Cola 2L,unidad,12.0,OK,desagregado_compuesto+texto_a_numero,12-8-6,botellas en vitrina
+2026-12-06,PANA,QUEEN PANA,3,FANTA_2L,Fanta 2L,unidad,8.0,OK,desagregado_compuesto+texto_a_numero,12-8-6,botellas en vitrina
+2026-12-06,PANA,QUEEN PANA,3,SPRITE_2L,Sprite 2L,unidad,6.0,OK,desagregado_compuesto+texto_a_numero,12-8-6,botellas en vitrina
+2026-12-06,PANA,QUEEN PANA,3,COCA_25L,Coca-Cola 2.5L,unidad,10.0,OK,texto_a_numero,10 uds,conteo fisico
+2026-12-06,PANA,QUEEN PANA,2,QUESO_MUZZA,Queso Mozzarella,g,1250.0,OK,texto_a_numero,"1,250g",solo queso suelto neto

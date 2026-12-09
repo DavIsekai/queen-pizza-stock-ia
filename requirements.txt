@@ -1,0 +1,5 @@
+openpyxl
+requests
+google-genai
+python-dotenv
+pytest

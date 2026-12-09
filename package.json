@@ -1,0 +1,23 @@
+{
+  "name": "queen-pizza-stock-ia",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Queen Pizza Stock & Auditoria IA - Plataforma operativa de control de inventarios y auditoria con IA",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js",
+    "api:dev": "python scripts/local_api_server.py",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.9",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.0"
+  }
+}

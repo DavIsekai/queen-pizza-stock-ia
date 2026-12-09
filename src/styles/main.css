@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #121316;
+    color: #F3F4F6;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  table,
+  th,
+  td,
+  .metric-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D4A017;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+
+  /* Scrollbars oscuros Flat Matte (Firefox / Chromium moderno) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2B2E36 #121316;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #121316;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #2B2E36;
+    border-radius: 9999px;
+    border: 2px solid #121316;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #525663;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: #121316;
+  }
+
+  /* Oculta spinners nativos claros de inputs numericos (se usan steppers propios) */
+  input[type='number'].qp-stepper-input::-webkit-outer-spin-button,
+  input[type='number'].qp-stepper-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'].qp-stepper-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  select {
+    color-scheme: dark;
+  }
+
+  input[type='date'] {
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .qp-transition {
+    transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  .qp-press:active {
+    transform: scale(0.98);
+  }
+
+  .qp-focus-ring:focus-visible {
+    outline: 2px solid #D4A017;
+    outline-offset: 2px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

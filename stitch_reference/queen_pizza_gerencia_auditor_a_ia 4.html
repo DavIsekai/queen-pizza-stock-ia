@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queen Pizza — Gerencia (Auditoría IA)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4A017',
+        'on-primary': '#121316',
+        'primary-hover': '#BE8E12',
+        'surface': '#121316',
+        'surface-container': '#1B1D22',
+        'surface-container-high': '#23262E',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'outline': '#525663',
+        'outline-variant': '#2B2E36',
+        'success': '#15803D',
+        'on-success': '#F3F4F6',
+        'error': '#B91C1C',
+        'on-error': '#F3F4F6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface max-w-7xl mx-auto px-gutter-lg py-gutter-lg gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 13L9 7L16 11L23 7L27 13L25 20H7L5 13Z"></path>
+            <path d="M16 13L20.5 24.5C17.6 25.5 14.4 25.5 11.5 24.5L16 13Z"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Queen Pizza — Gerencia</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Auditoría IA y Revisión Human-in-the-Loop de Cierres</p>
+        </div>
+      </div>
+
+      <!-- Branch Selector Pills -->
+      <div class="flex items-center gap-gutter-xs" role="group" aria-label="Seleccionar sucursal en revisión">
+        <button id="btn-branch-lincoln" type="button" class="px-3 py-2 rounded bg-surface-container-high border border-primary text-primary font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">LINCOLN · EN_REVISION</span>
+        </button>
+        <button id="btn-branch-sky" type="button" class="px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">SKY · APROBADO</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top KPI Row (4 Flat Solid Cards) -->
+    <section aria-label="Indicadores ejecutivos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      <!-- KPI 1 -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sucursales Cerradas (5/6)</span>
+          <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div class="flex items-baseline justify-between pt-1">
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">5 / 6</span>
+          <span class="px-2 py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">83%</span>
+        </div>
+      </article>
+
+      <!-- KPI 2 -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Alertas En Revisión (2)</span>
+          <svg class="w-4 h-4 text-on-surface-variant shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+            <line x1="12" x2="12" y1="9" y2="13"></line>
+            <line x1="12" x2="12.01" y1="17" y2="17"></line>
+          </svg>
+        </div>
+        <div class="flex items-baseline justify-between pt-1">
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">2</span>
+          <span class="px-2 py-0.5 rounded-sm bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">EN_REVISION</span>
+        </div>
+      </article>
+
+      <!-- KPI 3 -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Merma Promedio (3.4%)</span>
+          <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"></path>
+            <path d="m19 9-5 5-4-4-3 3"></path>
+          </svg>
+        </div>
+        <div class="flex items-baseline justify-between pt-1">
+          <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">3.4%</span>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Meta &lt; 3.0%</span>
+        </div>
+      </article>
+
+      <!-- KPI 4 -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tiempo de Cierre</span>
+          <svg class="w-4 h-4 text-on-surface-variant shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="flex items-baseline justify-between pt-1">
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">18 min</span>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">23:14 hrs</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Main Detail Panel for Selected Branch Closure -->
+    <section aria-label="Detalle de cierre auditado" class="flex flex-col gap-gutter-md">
+
+      <!-- 1) Branch Header + AI Verdict Solid Flat Badge -->
+      <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span id="detail-branch-name" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Sucursal LINCOLN — Turno Noche</span>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Encargado: M. Rojas · 7 ítems auditados</span>
+        </div>
+        <span id="ai-verdict-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" x2="12" y1="8" y2="12"></line>
+            <line x1="12" x2="12.01" y1="16" y2="16"></line>
+          </svg>
+          <span id="ai-verdict-text">EN_REVISION</span>
+        </span>
+      </div>
+
+      <!-- 2) Resumen Ejecutivo IA (Gemini) Solid Card -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18"></path>
+              <path d="M3 12h18"></path>
+              <path d="m5.6 5.6 12.8 12.8"></path>
+              <path d="m18.4 5.6-12.8 12.8"></path>
+            </svg>
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Resumen Ejecutivo IA (Gemini)</h2>
+          </div>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Motor Python + Gemini 2.5</span>
+        </header>
+
+        <ul id="gemini-bullets" class="flex flex-col gap-2 pt-1">
+          <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface">
+            <svg class="w-4 h-4 text-primary shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span data-design-text-token="body-md">Desviación crítica en Queso Mozzarella (-8.4%): consumo real de 9,850 g frente a 9,085 g teóricos en IZI Soluciones (+765 g sin respaldo de comanda).</span>
+          </li>
+          <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface">
+            <svg class="w-4 h-4 text-primary shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span data-design-text-token="body-md">Aceitunas Negras registra merma de -12.1% (Lata 170g con posible error de tara al pesar en balanza bruta).</span>
+          </li>
+          <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-variant">
+            <svg class="w-4 h-4 text-on-surface-variant shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span data-design-text-token="body-md">Salsa Pomodoro, Masa Clásica 280g y Refrescos dentro del rango operativo (&lt; 1.5% variación).</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 3) Audit Comparison Table -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <header class="px-gutter-md py-3 border-b border-outline-variant flex items-center justify-between">
+          <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Tabla Comparativa de Auditoría</h3>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Tolerancia estándar: ±3.0%</span>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-high border-b border-outline-variant">
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Insumo</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Inicio Hoy</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Fin Hoy</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Consumo Real</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Consumo Teórico (IZI)</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Variación %</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Bandera Python</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant tabular-nums">
+              <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface" data-design-text-token="body-md">Queso Mozzarella</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">14,200 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface text-right" data-design-text-token="body-md">4,350 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">9,850 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">9,085 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-primary text-right" data-design-text-token="label-md">-8.4%</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <span class="inline-block px-2 py-0.5 rounded-sm bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">EXCESO_MERMA</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface" data-design-text-token="body-md">Pepperoni Artesanal</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">5,850 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface text-right" data-design-text-token="body-md">1,935 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">3,915 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">3,960 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">+1.1%</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <span class="inline-block px-2 py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">OK</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface" data-design-text-token="body-md">Salsa Pomodoro</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">9,100 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface text-right" data-design-text-token="body-md">4,820 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">4,280 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">4,220 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">-1.4%</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <span class="inline-block px-2 py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">OK</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface" data-design-text-token="body-md">Masa Clásica 280g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">20,160 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface text-right" data-design-text-token="body-md">5,040 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">15,120 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">15,120 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">0.0%</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <span class="inline-block px-2 py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">OK</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface" data-design-text-token="body-md">Aceitunas Negras</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">1,190 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface text-right" data-design-text-token="body-md">230 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">960 g</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant text-right" data-design-text-token="body-md">856 g</td>
+                <td class="px-gutter-md py-3 font-label text-label-md text-primary text-right" data-design-text-token="label-md">-12.1%</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <span class="inline-block px-2 py-0.5 rounded-sm bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">DESVIACION_ALTA</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Bottom Human-in-the-Loop Action Bar -->
+    <footer class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col lg:flex-row items-stretch lg:items-center gap-gutter-md">
+      <div class="flex-1 flex flex-col gap-1">
+        <label for="audit-comment" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Observación de Gerencia (Human-in-the-Loop)</label>
+        <input id="audit-comment" type="text" placeholder="Escribe una nota de auditoría o instrucción para la sucursal..." class="w-full px-3 py-2.5 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm lg:pt-5">
+        <button id="btn-approve" data-component-id="button-success" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-success text-on-success font-label text-label-md transition-colors duration-state-change">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span data-design-text-token="label-md">Aprobar Cierre</span>
+        </button>
+
+        <button id="btn-adjust" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary font-label text-label-md transition-colors duration-state-change">
+          <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span data-design-text-token="label-md">Solicitar Ajuste</span>
+        </button>
+
+        <button id="btn-investigate" data-component-id="button-error" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-error text-on-error font-label text-label-md transition-colors duration-state-change">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span data-design-text-token="label-md">Marcar para Investigar</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const verdictBadge = document.getElementById('ai-verdict-badge');
+      const verdictText = document.getElementById('ai-verdict-text');
+      const detailBranch = document.getElementById('detail-branch-name');
+      const btnLincoln = document.getElementById('btn-branch-lincoln');
+      const btnSky = document.getElementById('btn-branch-sky');
+
+      function setVerdict(status, branchLabel) {
+        if (detailBranch && branchLabel) {
+          detailBranch.textContent = branchLabel;
+        }
+        if (status === 'APROBADO') {
+          verdictBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-success text-on-success font-label text-label-sm';
+          verdictText.textContent = 'APROBADO';
+        } else {
+          verdictBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-error text-on-error font-label text-label-sm';
+          verdictText.textContent = 'EN_REVISION';
+        }
+      }
+
+      btnLincoln.addEventListener('click', function () {
+        btnLincoln.className = 'px-3 py-2 rounded bg-surface-container-high border border-primary text-primary font-label text-label-sm transition-colors duration-state-change';
+        btnSky.className = 'px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+        setVerdict('EN_REVISION', 'Sucursal LINCOLN — Turno Noche');
+      });
+
+      btnSky.addEventListener('click', function () {
+        btnSky.className = 'px-3 py-2 rounded bg-surface-container-high border border-primary text-primary font-label text-label-sm transition-colors duration-state-change';
+        btnLincoln.className = 'px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+        setVerdict('APROBADO', 'Sucursal SKY — Turno Noche');
+      });
+
+      document.getElementById('btn-approve').addEventListener('click', function () {
+        setVerdict('APROBADO');
+      });
+      document.getElementById('btn-investigate').addEventListener('click', function () {
+        setVerdict('EN_REVISION');
+      });
+    })();
+  </script>
+
+
+
+</body></html>

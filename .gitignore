@@ -1,0 +1,28 @@
+# Variables de entorno locales (nunca versionar secretos)
+.env
+.env.*
+!.env.example
+
+# Dependencias, despliegue y artefactos de compilacion
+node_modules/
+dist/
+.vercel/
+
+# Python y pruebas
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Exportaciones, registros y respaldos temporales
+*.xlsx
+*.xls
+*.log
+*.bak
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

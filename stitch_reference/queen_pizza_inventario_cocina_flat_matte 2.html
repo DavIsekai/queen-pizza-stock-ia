@@ -1,0 +1,582 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queen Pizza — Inventario Cocina (Flat Matte)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4A017',
+        'on-primary': '#121316',
+        'primary-hover': '#BE8E12',
+        'surface': '#121316',
+        'surface-container': '#1B1D22',
+        'surface-container-high': '#23262E',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'outline': '#525663',
+        'outline-variant': '#2B2E36',
+        'success': '#15803D',
+        'on-success': '#F3F4F6',
+        'error': '#B91C1C',
+        'on-error': '#F3F4F6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col bg-surface max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-gutter-md py-3 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <!-- Queen Pizza Flat Vector Logo -->
+          <div class="w-7 h-7 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13L9 7L16 11L23 7L27 13L25 20H7L5 13Z"></path>
+              <path d="M16 13L20.5 24.5C17.6 25.5 14.4 25.5 11.5 24.5L16 13Z"></path>
+            </svg>
+          </div>
+          <span class="font-label text-label-lg text-on-surface shrink-0" data-design-text-token="label-lg">Queen Pizza</span>
+          <span class="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-primary shrink-0" data-design-text-token="label-sm">QUEEN SKY</span>
+        </div>
+
+        <!-- Shift Status Pill (Solid Matte Green) -->
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success font-label text-label-sm text-on-success shrink-0" data-design-text-token="label-sm">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span>Turno Abierto</span>
+        </span>
+      </div>
+
+      <!-- Sync Badge Row -->
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inventario de Cocina</span>
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+          <svg class="w-3.5 h-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"></path>
+            <polyline points="9 15 12 18 17 13"></polyline>
+          </svg>
+          <span>Sincronizado</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Mode Tabs -->
+    <nav aria-label="Modos de inventario" class="px-gutter-md pt-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded bg-surface-container border border-outline-variant" role="tablist">
+        <button id="tab-llegada" type="button" role="tab" aria-selected="false" aria-controls="panel-llegada" class="py-2.5 px-2 rounded font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change text-center">
+          <span data-design-text-token="label-md">1. Llegada Mañana</span>
+        </button>
+        <button id="tab-cierre" type="button" role="tab" aria-selected="true" aria-controls="panel-cierre" class="py-2.5 px-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change text-center">
+          <span data-design-text-token="label-md">2. Cierre 3 Planas</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md pb-24">
+
+      <!-- PANEL 1: 1. Llegada Mañana (Hidden by default) -->
+      <section id="panel-llegada" role="tabpanel" aria-labelledby="tab-llegada" class="hidden flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Despacho de Mañana</h2>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 ítems</span>
+        </div>
+
+        <!-- Checklist Item 1 -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Queso Mozzarella</h3>
+            <span class="px-2 py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">OK</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm bg-surface-container-high border border-outline-variant rounded p-gutter-sm text-center tabular-nums">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ayer</span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">4,200 g</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Despacho</span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">+10,000 g</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inicio</span>
+              <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">14,200 g</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button type="button" class="py-2.5 px-3 rounded bg-success text-on-success font-label text-label-md inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span data-design-text-token="label-md">Confirmado</span>
+            </button>
+            <button type="button" class="py-2.5 px-3 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <line x1="12" x2="12" y1="9" y2="13"></line>
+                <line x1="12" x2="12.01" y1="17" y2="17"></line>
+              </svg>
+              <span data-design-text-token="label-md">Reportar diferencia</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Checklist Item 2 -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pepperoni Artesanal</h3>
+            <span class="px-2 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Pendiente</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm bg-surface-container-high border border-outline-variant rounded p-gutter-sm text-center tabular-nums">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ayer</span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">1,850 g</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Despacho</span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">+4,000 g</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inicio</span>
+              <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">5,850 g</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button type="button" class="py-2.5 px-3 rounded bg-surface-container-high border border-outline text-on-surface hover:border-primary font-label text-label-md inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span data-design-text-token="label-md">Confirmar</span>
+            </button>
+            <button type="button" class="py-2.5 px-3 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <line x1="12" x2="12" y1="9" y2="13"></line>
+                <line x1="12" x2="12.01" y1="17" y2="17"></line>
+              </svg>
+              <span data-design-text-token="label-md">Reportar diferencia</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Checklist Item 3 (Solid Matte Crimson Alert) -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-error rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Salsa Pomodoro</h3>
+            <span class="px-2 py-0.5 rounded-sm bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">Diferencia</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm bg-surface-container-high border border-outline-variant rounded p-gutter-sm text-center tabular-nums">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ayer</span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">3,100 g</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Despacho</span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">+6,000 g</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inicio</span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">9,100 g</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button type="button" class="py-2.5 px-3 rounded bg-surface-container-high border border-outline text-on-surface font-label text-label-md inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span data-design-text-token="label-md">Confirmar</span>
+            </button>
+            <button type="button" class="py-2.5 px-3 rounded bg-error text-on-error font-label text-label-md inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <line x1="12" x2="12" y1="9" y2="13"></line>
+                <line x1="12" x2="12.01" y1="17" y2="17"></line>
+              </svg>
+              <span data-design-text-token="label-md">Reportar diferencia</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- PANEL 2: 2. Cierre 3 Planas (Active by default) -->
+      <section id="panel-cierre" role="tabpanel" aria-labelledby="tab-cierre" class="flex flex-col gap-gutter-md">
+
+        <!-- Sub-tabs: 2x2 Flat Matte Grid -->
+        <div class="grid grid-cols-2 gap-gutter-xs" role="tablist" aria-label="Planas de cierre">
+          <button type="button" role="tab" aria-selected="true" data-subtab="plana-1" class="subtab-btn px-3 py-2 rounded bg-surface-container-high border border-primary text-primary font-label text-label-sm transition-colors duration-state-change text-center">
+            <span data-design-text-token="label-sm">Plana 1: Toppings</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-subtab="plana-2" class="subtab-btn px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change text-center">
+            <span data-design-text-token="label-sm">Plana 2: Bases</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-subtab="plana-3" class="subtab-btn px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change text-center">
+            <span data-design-text-token="label-sm">Plana 3: Refrescos</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-subtab="reposicion" class="subtab-btn px-3 py-2 rounded bg-surface-container border border-outline-variant text-primary hover:border-primary font-label text-label-sm transition-colors duration-state-change text-center">
+            <span data-design-text-token="label-sm">+ Reposición</span>
+          </button>
+        </div>
+
+        <!-- SUBPANEL: Plana 1: Toppings -->
+        <div id="subpanel-plana-1" class="subpanel flex flex-col gap-gutter-md">
+
+          <!-- Ingredient Card 1: Queso Mozzarella -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="ingredient-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md" data-unit-grams="2000">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Queso Mozzarella</h3>
+                <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Ayer: 4,200 g · Despacho: 10,000 g</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm shrink-0" data-design-text-token="label-sm">OK</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enteros/Tuppers</span>
+                <input type="number" inputmode="numeric" min="0" value="2" class="input-units w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Balanza bruto (g)</span>
+                <input type="number" inputmode="decimal" min="0" value="1940" class="input-gross w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-12 gap-gutter-sm items-end">
+              <label class="col-span-7 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Contenedor (Tara)</span>
+                <select class="select-tare w-full px-3 py-2.5 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="340" selected>Tupper 5120g</option>
+                  <option value="185">Bowl Salsa</option>
+                  <option value="45">Lata 170g</option>
+                  <option value="0">Sin tara (0g)</option>
+                </select>
+              </label>
+              <div class="col-span-5 bg-surface border border-outline-variant rounded px-3 py-2 flex flex-col items-end">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Neto</span>
+                <span class="output-net font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">5,600 g</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ingredient Card 2: Pepperoni Artesanal -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="ingredient-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md" data-unit-grams="1000">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pepperoni Artesanal</h3>
+                <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Ayer: 1,850 g · Despacho: 4,000 g</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm shrink-0" data-design-text-token="label-sm">OK</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enteros/Tuppers</span>
+                <input type="number" inputmode="numeric" min="0" value="1" class="input-units w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Balanza bruto (g)</span>
+                <input type="number" inputmode="decimal" min="0" value="1120" class="input-gross w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-12 gap-gutter-sm items-end">
+              <label class="col-span-7 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Contenedor (Tara)</span>
+                <select class="select-tare w-full px-3 py-2.5 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="340">Tupper 5120g</option>
+                  <option value="185" selected>Bowl Salsa</option>
+                  <option value="45">Lata 170g</option>
+                  <option value="0">Sin tara (0g)</option>
+                </select>
+              </label>
+              <div class="col-span-5 bg-surface border border-outline-variant rounded px-3 py-2 flex flex-col items-end">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Neto</span>
+                <span class="output-net font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">1,935 g</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ingredient Card 3: Aceitunas Negras (Solid Matte Crimson Alert) -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="ingredient-card bg-surface-container border border-error rounded-md p-gutter-md flex flex-col gap-gutter-md" data-unit-grams="170">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Aceitunas Negras</h3>
+                <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Ayer: 680 g · Despacho: 510 g</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-sm bg-error text-on-error font-label text-label-sm shrink-0" data-design-text-token="label-sm">Bajo</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enteros/Tuppers</span>
+                <input type="number" inputmode="numeric" min="0" value="1" class="input-units w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Balanza bruto (g)</span>
+                <input type="number" inputmode="decimal" min="0" value="215" class="input-gross w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-12 gap-gutter-sm items-end">
+              <label class="col-span-7 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Contenedor (Tara)</span>
+                <select class="select-tare w-full px-3 py-2.5 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="340">Tupper 5120g</option>
+                  <option value="185">Bowl Salsa</option>
+                  <option value="45" selected>Lata 170g</option>
+                  <option value="0">Sin tara (0g)</option>
+                </select>
+              </label>
+              <div class="col-span-5 bg-surface border border-outline-variant rounded px-3 py-2 flex flex-col items-end">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Neto</span>
+                <span class="output-net font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">340 g</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- SUBPANEL: Plana 2: Bases -->
+        <div id="subpanel-plana-2" class="subpanel hidden flex-col gap-gutter-md">
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="ingredient-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md" data-unit-grams="280">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Masa Clásica 280g</h3>
+                <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Ayer: 24 uds · Despacho: 48 uds</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm shrink-0" data-design-text-token="label-sm">OK</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enteros/Tuppers</span>
+                <input type="number" inputmode="numeric" min="0" value="18" class="input-units w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Balanza bruto (g)</span>
+                <input type="number" inputmode="decimal" min="0" value="0" class="input-gross w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+            <div class="grid grid-cols-12 gap-gutter-sm items-end">
+              <label class="col-span-7 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Contenedor (Tara)</span>
+                <select class="select-tare w-full px-3 py-2.5 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="0" selected>Sin tara (0g)</option>
+                </select>
+              </label>
+              <div class="col-span-5 bg-surface border border-outline-variant rounded px-3 py-2 flex flex-col items-end">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Neto</span>
+                <span class="output-net font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">5,040 g</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- SUBPANEL: Plana 3: Refrescos -->
+        <div id="subpanel-plana-3" class="subpanel hidden flex-col gap-gutter-md">
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="ingredient-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md" data-unit-grams="355">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Refresco Cola 355ml</h3>
+                <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Ayer: 36 uds · Despacho: 24 uds</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm shrink-0" data-design-text-token="label-sm">OK</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enteros/Tuppers</span>
+                <input type="number" inputmode="numeric" min="0" value="22" class="input-units w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Balanza bruto (g)</span>
+                <input type="number" inputmode="decimal" min="0" value="0" class="input-gross w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+            <div class="grid grid-cols-12 gap-gutter-sm items-end">
+              <label class="col-span-7 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Contenedor (Tara)</span>
+                <select class="select-tare w-full px-3 py-2.5 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="0" selected>Sin tara (0g)</option>
+                </select>
+              </label>
+              <div class="col-span-5 bg-surface border border-outline-variant rounded px-3 py-2 flex flex-col items-end">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Neto</span>
+                <span class="output-net font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">7,810 g</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- SUBPANEL: + Reposición -->
+        <div id="subpanel-reposicion" class="subpanel hidden flex-col gap-gutter-md">
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Solicitar Reposición Urgente</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Registra insumos agotados o próximos a quiebre para el próximo despacho.</p>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Insumo</span>
+              <select class="w-full px-3 py-3 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <option>Aceitunas Negras (Stock Bajo)</option>
+                <option>Queso Mozzarella</option>
+                <option>Pepperoni Artesanal</option>
+                <option>Salsa Pomodoro</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cantidad requerida (g / uds)</span>
+              <input type="number" inputmode="numeric" value="2000" class="w-full px-3 py-3 rounded bg-surface border border-outline-variant font-headline text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </article>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar (Solid Matte) -->
+    <footer class="sticky bottom-0 z-30 bg-surface border-t border-outline-variant px-gutter-md py-3">
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="py-3 px-3 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Guardar Pre-inventario</span>
+        </button>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="py-3 px-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Cerrar Turno y Auditar</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabLlegada = document.getElementById('tab-llegada');
+      const tabCierre = document.getElementById('tab-cierre');
+      const panelLlegada = document.getElementById('panel-llegada');
+      const panelCierre = document.getElementById('panel-cierre');
+
+      function setMainTab(mode) {
+        const isLlegada = mode === 'llegada';
+        tabLlegada.setAttribute('aria-selected', String(isLlegada));
+        tabCierre.setAttribute('aria-selected', String(!isLlegada));
+
+        if (isLlegada) {
+          tabLlegada.className = 'py-2.5 px-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change text-center';
+          tabCierre.className = 'py-2.5 px-2 rounded font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change text-center';
+          panelLlegada.classList.remove('hidden');
+          panelLlegada.classList.add('flex');
+          panelCierre.classList.add('hidden');
+          panelCierre.classList.remove('flex');
+        } else {
+          tabCierre.className = 'py-2.5 px-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change text-center';
+          tabLlegada.className = 'py-2.5 px-2 rounded font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change text-center';
+          panelCierre.classList.remove('hidden');
+          panelCierre.classList.add('flex');
+          panelLlegada.classList.add('hidden');
+          panelLlegada.classList.remove('flex');
+        }
+      }
+
+      tabLlegada.addEventListener('click', function () { setMainTab('llegada'); });
+      tabCierre.addEventListener('click', function () { setMainTab('cierre'); });
+
+      const subtabBtns = document.querySelectorAll('.subtab-btn');
+      const subpanels = document.querySelectorAll('.subpanel');
+
+      subtabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-subtab');
+          subtabBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            if (active) {
+              b.className = 'subtab-btn px-3 py-2 rounded bg-surface-container-high border border-primary text-primary font-label text-label-sm transition-colors duration-state-change text-center';
+            } else {
+              b.className = 'subtab-btn px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change text-center';
+            }
+          });
+          subpanels.forEach(function (p) {
+            if (p.id === 'subpanel-' + target) {
+              p.classList.remove('hidden');
+              p.classList.add('flex');
+            } else {
+              p.classList.add('hidden');
+              p.classList.remove('flex');
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.ingredient-card').forEach(function (card) {
+        const unitGrams = Number(card.getAttribute('data-unit-grams') || 1000);
+        const inputUnits = card.querySelector('.input-units');
+        const inputGross = card.querySelector('.input-gross');
+        const selectTare = card.querySelector('.select-tare');
+        const outputNet = card.querySelector('.output-net');
+
+        function recalc() {
+          const units = Math.max(0, Number(inputUnits.value) || 0);
+          const gross = Math.max(0, Number(inputGross.value) || 0);
+          const tare = Math.max(0, Number(selectTare.value) || 0);
+          const openNet = gross > 0 ? Math.max(0, gross - tare) : 0;
+          const totalNet = Math.round(units * unitGrams + openNet);
+          outputNet.textContent = totalNet.toLocaleString('en-US') + ' g';
+        }
+
+        inputUnits.addEventListener('input', recalc);
+        inputGross.addEventListener('input', recalc);
+        selectTare.addEventListener('change', recalc);
+      });
+    })();
+  </script>
+
+
+
+</body></html>

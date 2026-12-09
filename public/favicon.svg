@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1B1D22" stroke="#2B2E36" stroke-width="2" />
+  <g stroke="#D4A017" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Corona geometrica de 3 puntas -->
+    <path d="M14 27L20 15L32 22L44 15L50 27L46 37H18L14 27Z" />
+    <!-- Porcion estilizada integrada -->
+    <path d="M32 27L41 49C35.2 51.2 28.8 51.2 23 49L32 27Z" />
+  </g>
+  <circle cx="32" cy="39" r="2" fill="#D4A017" />
+  <circle cx="29" cy="44" r="1.7" fill="#D4A017" />
+  <circle cx="35" cy="44" r="1.7" fill="#D4A017" />
+</svg>
